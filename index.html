@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria vs. Illiteracy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a picture-book chase shown to a grad class, playful but readable from the back row
+   IDEA Maria climbs a cliff-stepped mountain, hand over hand, away from a purple monster called Illiteracy; every staffing call moves her up or down the rock
+   PICTURE full-width side view: sheer rock faces with handholds and small ledges, Maria climbing with arms and legs, the monster below, a glowing book at the summit
+   COLOUR sky darkens with altitude; brown ink #2b2118, monster purple #5b2a86, taxi yellow #f7c325, green #12704a, coral #e4572e, white paper cards
+   TYPE Grandstander (picture-book display) + Andika (a typeface made for beginning readers)
+   LAYOUT laptop: title bar with the 5 decisions, the mountain fills the middle, cards float on the right; phone: cards become bottom sheets */
+:root{color-scheme:light;--ink:#2b2118;--paper:#fffdf9;--green:#12704a;--taxi:#f7c325;--coral:#e4572e;--teal:#2f5d7c;--plum:#5b2a86;--muted:#6b5d52}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#9fd3f5;color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1,h2,h3{font-family:Grandstander,"Comic Sans MS",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:20px;padding:10px max(2.5vw,16px);background:var(--paper);border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.top h1{font-size:clamp(22px,2.6vw,32px);font-weight:800;white-space:nowrap}
+.steps{flex:1 1 460px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;list-style:none;margin:0;padding:0}
+.steps li{border:2px solid var(--ink);border-radius:6px;padding:4px 8px 6px;background:#fff;font-size:13px;line-height:1.2;min-height:44px}
+.steps li b{display:block;font-size:14px}
+.steps li .sh{display:none}
+.steps li span{color:var(--muted)}
+.steps li.on{background:var(--green);color:#fff;border-color:var(--green)}
+.steps li.on span{color:#dff3e8}
+.steps li.yes{background:#fff3c4}
+.steps li.no{background:#efe9e2}
+@media(max-width:760px){.steps li .lg{display:none}.steps li .sh{display:block}.steps li span{display:none}.steps li{min-height:34px;padding:4px 6px}.top{gap:8px}}
+</style>
+<header class="top">
+  <h1>Maria vs. Illiteracy</h1>
+  <ol class="steps" id="steps" aria-label="Our five staffing decisions"></ol>
+</header>
+
+<style>
+.scene{position:relative;overflow:hidden;background:#9fd3f5}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:50%;top:18px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--plum);color:#fff;border:3px solid #fff;border-radius:14px;padding:8px 20px 10px;font-family:Grandstander,system-ui,sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,30px);line-height:1.15;text-align:center;box-shadow:5px 5px 0 rgba(43,33,24,.4);transition:opacity .25s}
+.cap[hidden]{display:block;opacity:0;pointer-events:none}
+.skip{position:absolute;right:14px;bottom:14px;min-height:44px;padding:6px 16px;border:3px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.skip[hidden]{display:none}
+</style>
+<main class="scene" id="scene">
+  <svg id="svg" role="img" aria-label="Maria climbing a mountain while the monster Illiteracy chases her"></svg>
+  <div class="cap" id="cap" hidden aria-live="polite"></div>
+  <button class="skip" id="skip" type="button" hidden>Skip</button>
+</main>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(2.5vw,16px);background:var(--paper);border-top:3px solid var(--ink)}
+.status{flex:1;font-size:16px}
+.status b{font-family:Grandstander,system-ui,sans-serif;font-size:20px;display:block;line-height:1.1}
+.btn{min-height:48px;padding:8px 22px;border:3px solid var(--ink);border-radius:10px;background:var(--taxi);font-weight:700;font-size:18px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.quiet{background:#fff;font-size:16px;padding:8px 14px;box-shadow:3px 3px 0 var(--ink)}
+.btn.go{background:var(--green);color:#fff}
+@media(max-width:520px){.status{font-size:14px}.status b{font-size:17px}.btn{padding:8px 14px;font-size:16px}.hide-s{display:none}}
+</style>
+<footer class="bar">
+  <div class="status" id="status"><b>Ready?</b>Help Maria escape Illiteracy</div>
+  <button class="btn quiet" id="sndBtn" type="button" aria-pressed="true">Sound on</button>
+  <button class="btn quiet hide-s" id="srcBtn" type="button">Sources</button>
+  <button class="btn quiet" id="restartBtn" type="button">Restart</button>
+</footer>
+
+<style>
+.veil{position:fixed;inset:0;display:grid;place-items:center end;padding:92px max(2.5vw,16px) 90px;z-index:5;pointer-events:none}
+.veil.mid{place-items:center;background:rgba(43,33,24,.18);pointer-events:auto}
+.veil[hidden]{display:none}
+#refsVeil{z-index:6}
+.card{pointer-events:auto;width:min(560px,48vw);max-height:100%;overflow:auto;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);animation:pop .28s cubic-bezier(.2,1.4,.5,1)}
+.veil.mid .card{width:min(620px,100%)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.card header{padding:14px 20px 12px;border-bottom:3px solid var(--ink);border-radius:11px 11px 0 0;background:#fff}
+.card header.ok{background:var(--green);color:#fff}
+.card header.bad{background:var(--plum);color:#fff}
+.card header.ask{background:var(--taxi)}
+.card header p{margin:0 0 4px;font-size:15px;font-weight:700}
+.card h2{font-size:clamp(22px,2.4vw,30px)}
+.card .body{padding:14px 20px 18px}
+.card .body>p{margin:0 0 10px}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin:0 0 7px}
+.c{color:var(--muted);font-size:14px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{text-align:left;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:10px 14px 12px;box-shadow:4px 4px 0 var(--ink);min-height:56px;transition:transform .08s,box-shadow .08s,background .15s}
+.opt:hover{background:#fff6d6;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.opt b{display:block;font-family:Grandstander,system-ui,sans-serif;font-size:20px;line-height:1.15;margin-bottom:3px}
+.opt span{font-size:15px;color:var(--muted);display:block}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.note{background:#fff6d6;border:2px dashed var(--ink);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+table.al{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px}
+.al th,.al td{text-align:left;vertical-align:top;padding:6px 8px;border-top:2px solid #e6ddd2}
+.al th{font-size:14px;color:var(--muted);border-top:0}
+.card h4{margin:10px 0 4px;font-size:16px}
+.refs{padding:0}
+.refs li{font-size:15px;padding-left:1.6em;text-indent:-1.6em;list-style:none;margin-bottom:8px}
+@media(max-width:760px){.veil,.veil.mid{place-items:end center;padding:0;pointer-events:none;background:none}.card,.veil.mid .card{width:100%;border-radius:14px 14px 0 0;max-height:62vh;box-shadow:none;border-bottom:0}.card .body{padding:12px 16px 16px}.card header{padding:12px 16px 10px}}
+</style>
+<div class="veil" id="veil" hidden><div class="card" id="card" role="dialog" aria-labelledby="cardTitle"></div></div>
+<div class="veil mid" id="refsVeil" hidden><div class="card" id="refsCard" role="dialog" aria-labelledby="refsTitle"></div></div>
+
+<script>
+{
+/* ---------- content (worksheet order) ---------- */
+const D=[
+ {id:"q1",tag:"Q1",name:"Teacher model",short:"Q1",hire:null,label:"Question 1: Teacher staffing model",
+  q:"Maria starts kindergarten. Which teacher model do we hire?",setup:"This one choice sets who teaches every child at SASE NYC.",
+  opts:[{b:"Option A: 1 teacher per 30 students",s:"Every teacher knows the science of reading and has 5+ years of elementary experience",ok:true},
+        {b:"Option B: 1 teacher per 15 students",s:"Smaller classes, but no science-of-reading background and mixed experience, including new teachers",ok:false}],
+  h:"Expertise over class size",why:[
+   "Smaller classes have real academic benefits, so giving them up is a meaningful sacrifice. <span class=c>(Krueger, 1999)</span>",
+   "But more individual attention doesn’t mean effective teaching if teachers lack the expertise.",
+   "The 3 key findings call for teachers who can teach letter–sound correspondence, recognize students’ developmental stages, and build background knowledge into instruction.",
+   "This matters most in early reading, because gaps in foundational skills affect later learning.",
+   "So we accept larger classes in exchange for instructional expertise."],
+  lose:"Small classes, but nobody knew how to teach letter–sound links. Maria never cracked the code."},
+ {id:"coach",tag:"Coach?",name:"Reading coach",short:"Coach",hire:false,label:"Question 2 (pick 2 of 4): Reading coach",
+  q:"Maria’s teachers are starting the SASE literacy curriculum. Do we use one of our two specialist hires on a reading coach?",
+  setup:"A reading coach trains teachers (and leaders) in the science of reading and helps them use the curriculum.",
+  opts:[{b:"Yes, hire a reading coach",s:"Training and curriculum support for all teachers",ok:false},{b:"No, skip it",s:"Save the hire for something else",ok:true}],
+  h:"Our teachers already have it covered",why:[
+   "Our teachers know the science of reading and have 5+ years in the classroom.",
+   "A coach’s main job, training teachers and supporting the curriculum, would duplicate that.",
+   "Teachers can mentor each other and share what works.",
+   "On a tight budget, we hire roles that add what teachers can’t cover themselves."],
+  cost:"A coach would still help a little, so Maria slips. She keeps climbing.",
+  lose:"The coach repeated what our teachers already knew, and the budget ran out before Maria got help."},
+ {id:"data",tag:"Data?",name:"Data specialist",short:"Data",hire:true,label:"Question 2 (pick 2 of 4): Data specialist",
+  q:"Maria’s class is spread out: some kids read smoothly, some still sound out every word. Do we hire a data specialist?",
+  setup:"A data specialist helps teachers give and analyze reading assessments (screeners, diagnostic tests, progress checks) and helps leaders act on school-wide reading data.",
+  opts:[{b:"Yes, hire a data specialist",s:"Someone to run and analyze the reading tests",ok:true},{b:"No, skip it",s:"Teachers handle the tests on their own",ok:false}],
+  h:"Know where every child is",why:[
+   "Evidence sits at the center of our school’s decisions.",
+   "Findings 1 and 2 depend on knowing where each child is: reading builds in a fixed sequence, and kids develop at different times. <span class=c>(Dehaene, 2009, p. 218; Chall, 1996, p. 9)</span>",
+   "Screening and progress monitoring track that progress.",
+   "The data shows how many kids need intensive help and where teaching is breaking down."],
+  lose:"Nobody tracked who was falling behind, so Maria’s struggle went unnoticed."},
+ {id:"help",tag:"Help?",name:"Reading interventionist",short:"Interv.",hire:true,label:"Question 2 (pick 2 of 4): Reading interventionist",
+  q:"The data flags Maria and four classmates: they still sound out words letter by letter. Do we hire a reading interventionist?",
+  setup:"A reading interventionist knows the science of reading, has years of work with dyslexic children one-on-one and in small groups, and can work across classrooms.",
+  opts:[{b:"Yes, hire an interventionist",s:"Daily small-group or one-on-one help",ok:true},{b:"No, skip it",s:"Her teacher will fit her in",ok:false}],
+  h:"Explicit help, matched to each child",why:[
+   "Finding 1: reading builds a brain pathway from letters to speech sounds, and kids with dyslexia often struggle with that link. <span class=c>(Dehaene, 2009, p. 219)</span>",
+   "With the data specialist, the interventionist sees where each child is and builds that pathway.",
+   "Finding 3: learning is domain-specific, so struggling readers need explicit reading instruction. That’s this role.",
+   "Finding 2: reading develops over time, and this flexible role can group students by level across classrooms."],
+  lose:"Maria’s decoding gap got no intensive help, and it kept growing."},
+ {id:"books",tag:"Books?",name:"Librarian",short:"Library",hire:false,label:"Question 2 (pick 2 of 4): Librarian",
+  q:"Maria now reads more on her own. A librarian would be a third specialist, so we’d have to drop one. Do we hire a librarian?",
+  setup:"A librarian builds a school library for all interests and levels, and works with teachers to stock books on each grade’s topics.",
+  opts:[{b:"Yes, hire a librarian",s:"Books for every interest and every unit",ok:false},{b:"No, skip it",s:"Keep the specialists we have",ok:true}],
+  h:"Decoding comes before more books",why:[
+   "A librarian builds access and motivation, and that matters.",
+   "But more books don’t fix decoding: a child who can’t link letters to sounds can’t use them. <span class=c>(Dehaene, 2009, p. 219)</span>",
+   "Kids gain most from someone tracking their progress and adjusting to their needs.",
+   "Our teachers build background knowledge into their lessons."],
+  cost:"A librarian would still help, so Maria slips a little. She keeps climbing.",
+  lose:"To hire a librarian we dropped a specialist. The shelves filled up, but kids who couldn’t decode still couldn’t read them."}
+];
+const REFS=[
+ "Chall, J. S. (1996). <i>Stages of reading development</i> (2nd ed., pp. 9–26, 59–65). Harcourt Brace College Publishers.",
+ "Dehaene, S. (2009). <i>Reading in the brain: The new science of how we read</i> (pp. 195–219). Penguin.",
+ "Krueger, A. B. (1999). Experimental estimates of education production functions. <i>The Quarterly Journal of Economics, 114</i>(2), 497–532.",
+ "Vanderhoek, Z. (2026, December 2). <i>Designing a school aligned to the scientific evidence</i> [Guest lecture]. BBSN 5007, Teachers College, Columbia University."
+];
+
+/* ---------- sound (synthesized, starts on first click) ---------- */
+let AC=null,MG=null,musG=null,NB=null,muted=false,musT=null,musStep=0,musNext=0;
+function initAudio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=muted?0:.6;MG.connect(AC.destination);musG=AC.createGain();musG.gain.value=1;musG.connect(MG)}if(AC.state==="suspended")AC.resume()}catch(e){AC=null}}
+function osc(type,f,t0,d,v,f2,att,dest){if(!AC||muted)return null;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+Math.max(0,t0);o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+(att||.01));g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(dest||MG);o.start(s);o.stop(s+d+.05);return o}
+function noise(t0,d,v,f,f2,type){if(!AC||muted)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=AC.currentTime+t0,src=AC.createBufferSource(),bq=AC.createBiquadFilter(),g=AC.createGain();src.buffer=NB;src.loop=true;bq.type=type||"lowpass";bq.frequency.setValueAtTime(f,s);if(f2)bq.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+d);src.connect(bq);bq.connect(g);g.connect(MG);src.start(s);src.stop(s+d+.05)}
+const SFX={
+ roar(){osc("sawtooth",130,0,1.1,.3,48,.06);osc("square",96,0,1.1,.16,40,.06);noise(0,1.1,.4,900,120)},
+ scream(){[["triangle",1,.22],["square",.5,.06]].forEach(([ty,m,v])=>{const o=osc(ty,820*m,0,.95,v,0,.03);if(!o)return;const s=AC.currentTime;o.frequency.setValueAtTime(820*m,s);o.frequency.linearRampToValueAtTime(1300*m,s+.22);o.frequency.linearRampToValueAtTime(980*m,s+.9);const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=8;lg.gain.value=40*m;l.connect(lg);lg.connect(o.frequency);l.start(s);l.stop(s+1)})},
+ zap(){osc("sawtooth",1700,0,.55,.13,170);osc("square",260,.05,.5,.08,2200);for(let i=0;i<6;i++)osc("sine",1500+i*450,.12+i*.06,.12,.06)},
+ climb(){[523,659,784,1047].forEach((f,i)=>osc("triangle",f,i*.07,.2,.22))},
+ grab(){noise(0,.07,.12,2200,900,"bandpass");osc("triangle",180,0,.06,.05)},
+ slip(){osc("sine",1300,0,.65,.2,240);noise(0,.6,.18,1800,500,"bandpass");noise(.6,.3,.45,320,70)},
+ recover(){osc("triangle",440,0,.13,.18);osc("triangle",587,.11,.18,.18)},
+ click(){osc("square",880,0,.05,.05)},
+ fanfare(){[392,523,659,784].forEach((f,i)=>osc("square",f,i*.12,.26,.09));osc("triangle",1047,.5,.8,.18)},
+ swoosh(){noise(0,.35,.5,500,5000,"bandpass")},
+ bonk(){osc("sine",170,0,.3,.5,45);noise(0,.2,.55,1400,180);osc("triangle",950,0,.09,.18,300)},
+ poof(){noise(0,.7,.5,2500,150);osc("sawtooth",220,0,.8,.16,40)},
+ win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>osc("square",f,i*.13,.24,.08))}
+};
+const BASS=[110,110,131,110,98,98,123,117],MEL=[440,0,523,0,494,440,0,392,440,0,523,587,523,0,494,0];
+function musicOn(){if(musT||!AC)return;musNext=AC.currentTime+.05;musT=setInterval(()=>{while(musNext<AC.currentTime+.3){const i=musStep%16,dt=musNext-AC.currentTime;if(i%2===0)osc("square",BASS[(i/2)%8],dt,.18,.045,0,0,musG);if(MEL[i])osc("triangle",MEL[i],dt,.14,.035,0,0,musG);musStep++;musNext+=.16}},70)}
+function musicOff(){clearInterval(musT);musT=null}
+function duck(on){if(musG&&AC)musG.gain.setTargetAtTime(on?.12:1,AC.currentTime,.12)}
+
+/* ---------- geometry: meadow, five cliffs with ledges, summit ---------- */
+const $=id=>document.getElementById(id),svg=$("svg"),VH=560;
+const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t));
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2,easeIn=t=>t*t,lin=t=>t;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const RIDGE=[[-1800,0],[300,0],[370,-300],[510,-300],[580,-600],[720,-600],[790,-900],[930,-900],[1000,-1200],[1140,-1200],[1210,-1500],[1450,-1500],[1750,-1100],[2150,-500],[2600,0],[4000,0]];
+const SEG=[];let TOT=0;
+for(let i=1;i<RIDGE.length;i++){const[x1,y1]=RIDGE[i-1],[x2,y2]=RIDGE[i],l=Math.hypot(x2-x1,y2-y1);SEG.push({x1,y1,x2,y2,a:TOT,l,steep:y2<y1&&Math.abs(y2-y1)>2*Math.abs(x2-x1)});TOT+=l}
+const CLIFFS=SEG.filter(g=>g.steep);
+function segAt(s){for(const g of SEG)if(s<=g.a+g.l)return g;return SEG[SEG.length-1]}
+function pt(s){const g=s<0?SEG[0]:segAt(s),u=(s-g.a)/g.l;return[g.x1+(g.x2-g.x1)*u,g.y1+(g.y2-g.y1)*u]}
+function sAtX(x){for(const g of SEG)if(x<=g.x2)return g.a+(x-g.x1)/(g.x2-g.x1)*g.l;return TOT}
+const CP=CLIFFS.map(g=>g.a+g.l*.5),SUM=sAtX(1320),START=sAtX(60);
+const SUMX=1395,SUMY=-1500;
+const AGES=[[START,5],[CP[0],5],[CP[1],6.5],[CP[2],8],[CP[3],9.5],[CP[4],11],[SUM,13]];
+function ageAt(s){if(s<=AGES[0][0])return AGES[0][1];for(let i=1;i<AGES.length;i++)if(s<=AGES[i][0])return lerp(AGES[i-1][1],AGES[i][1],(s-AGES[i-1][0])/(AGES[i][0]-AGES[i-1][0]));return 13}
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>"rgb("+hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],t))).join(",")+")";
+
+/* ---------- static scene ---------- */
+const ridgeD="M"+RIDGE.map(p=>p.join(" ")).join(" L");
+function mountain(){
+ let o=`<path d="${ridgeD} L4000 900 L-1800 900Z" fill="url(#rock)"/>`;
+ let st="";for(let i=0;i<80;i++){const x=200+rnd()*1500,y=-1500+rnd()*1500,l=40+rnd()*120;st+=`M${x} ${y}l${l} ${l*.3}`}
+ o+=`<g clip-path="url(#mt)"><path d="${st}" stroke="#6e5848" stroke-width="5" stroke-linecap="round" opacity=".45"/>`;
+ for(let i=0;i<45;i++){const x=250+rnd()*1500,y=-1450+rnd()*1450;o+=`<ellipse cx="${x}" cy="${y}" rx="${18+rnd()*30}" ry="${12+rnd()*16}" fill="#9a8270" opacity=".7"/>`}
+ CLIFFS.forEach(g=>{for(let k=0;k<4;k++){const y=g.y1-(k+.5)*(g.y1-g.y2)/4;o+=`<path d="M${lerp(g.x1,g.x2,(g.y1-y)/(g.y1-g.y2))+2} ${y} l26 10" stroke="#5e4a3d" stroke-width="4" stroke-linecap="round" opacity=".7"/>`}});
+ o+=`<path d="${ridgeD}" stroke="#58a35c" stroke-width="40" fill="none" clip-path="url(#low)"/><path d="${ridgeD}" stroke="#f4f7fb" stroke-width="60" fill="none" clip-path="url(#high)"/></g>`;
+ o+=`<path d="${ridgeD}" stroke="#2b2118" stroke-width="4" fill="none" stroke-linejoin="round"/>`;
+ CLIFFS.forEach(g=>{for(let y=g.y1-22;y>g.y2+10;y-=34){const x=lerp(g.x1,g.x2,(g.y1-y)/(g.y1-g.y2)),side=((y/34)|0)%2?3:-1;o+=`<ellipse cx="${x+side}" cy="${y}" rx="8" ry="5.5" fill="#6e5848" stroke="#2b2118" stroke-width="2"/>`}});
+ SEG.filter(g=>!g.steep&&g.y1===g.y2&&g.y1<0).forEach(g=>{o+=`<rect x="${g.x1-4}" y="${g.y1}" width="${g.x2-g.x1+8}" height="16" rx="5" fill="#c9b49c" stroke="#2b2118" stroke-width="3"/>`});
+ for(let i=0;i<14;i++){const x=-1500+i*120+rnd()*40;o+=`<path d="M${x} 2 l8 -18 l6 14 l7 -20 l6 24" stroke="#3f8f4a" stroke-width="4" fill="none"/>`}
+ return o;
+}
+function board(d,i){const g=CLIFFS[i],y=lerp(g.y1,g.y2,.5),x=lerp(g.x1,g.x2,.5)+70;return `<g><circle cx="${x-30}" cy="${y-22}" r="3" fill="#2b2118"/><rect x="${x-38}" y="${y-30}" width="76" height="52" rx="5" fill="#29473a" stroke="#6b4a33" stroke-width="5"/><circle cx="${x-30}" cy="${y-22}" r="3" fill="#c9b49c"/><circle cx="${x+30}" cy="${y-22}" r="3" fill="#c9b49c"/><text x="${x}" y="${y+3}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="${d.tag.length>3?16:24}" fill="#fff">${d.tag}</text></g>`}
+function far(){let o="";[[-1600,4200,260,"#a8bfd6",.55],[-1600,4200,300,"#8ea8c2",.8]].forEach(([a,b,base,c,k])=>{let p=`M${a} ${base}`;for(let x=a;x<=b;x+=180+rnd()*120)p+=` L${x} ${base-60-rnd()*260*k}`;o+=`<path d="${p} L${b} ${base} L${b} 1500 L${a} 1500Z" fill="${c}"/>`});return o}
+function clouds(){let o="";for(let i=0;i<16;i++){const x=-800+rnd()*3400,y=-1700+rnd()*1600,s=.6+rnd()*.9;o+=`<g transform="translate(${x} ${y}) scale(${s})" opacity=".9"><ellipse cx="0" cy="0" rx="70" ry="26" fill="#fff"/><ellipse cx="-30" cy="-16" rx="34" ry="26" fill="#fff"/><ellipse cx="26" cy="-20" rx="40" ry="30" fill="#fff"/></g>`}return o}
+function stars(){let o="";for(let i=0;i<70;i++)o+=`<circle cx="${rnd()*2400}" cy="${rnd()*300}" r="${1+rnd()*1.8}" fill="#fff"/>`;return o}
+svg.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b8169"/><stop offset=".6" stop-color="#7d6553"/><stop offset="1" stop-color="#5e4a3d"/></linearGradient>
+<clipPath id="mt"><path d="${ridgeD} L4000 900 L-1800 900Z"/></clipPath><clipPath id="low"><rect x="-2000" y="-120" width="8000" height="1400"/></clipPath><clipPath id="high"><rect x="-2000" y="-2000" width="8000" height="760"/></clipPath></defs>
+<rect id="skyR" x="0" y="0" height="${VH}" fill="url(#sky)"/><g id="stars" opacity="0">${stars()}</g>
+<g id="far">${far()}</g><g id="cl">${clouds()}</g>
+<g id="world">${mountain()}${D.map(board).join("")}
+ <g><path d="M-260 2v-90" stroke="#6b4a33" stroke-width="7"/><rect id="readBoard" x="-320" y="-150" width="120" height="58" rx="6" fill="#fffdf9" stroke="#2b2118" stroke-width="4"/><text id="readTxt" x="-260" y="-110" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="30" fill="#2b2118">READ</text></g>
+ <g><ellipse cx="${SUMX}" cy="${SUMY+2}" rx="56" ry="10" fill="rgba(43,33,24,.3)"/><path d="M${SUMX-50} ${SUMY} q4 -42 50 -46 q46 4 50 46z" fill="#8f9aa3" stroke="#2b2118" stroke-width="3"/><circle id="glow" cx="${SUMX}" cy="${SUMY-80}" r="46" fill="#fff6b0" opacity=".5"/></g>
+ <g id="sword"></g><g id="monster"></g><g id="beam"></g><g id="maria"></g><g id="fx"></g>
+</g>`;
+
+/* ---------- sprites ---------- */
+function dims(age){const t=cl((age-2)/12),H=lerp(78,170,t),r=H*lerp(.2,.125,t),L=H*lerp(.27,.43,t);return{H,r,L,T:H-L-r*1.9,w:Math.max(7,H*.075)}}
+function pal(c){return c?{sk:"#a89cb2",sk2:"#968aa1",hr:"#4b4256",dr:"#857a92",lg:"#6d657a",lg2:"#5c556a",sh:"#4b4256",bg:"#bdb5c6"}:{sk:"#8d5a3b",sk2:"#7a4c31",hr:"#2a1a14",dr:"#e4572e",lg:"#2f5d7c",lg2:"#244a63",sh:"#7a2e2a",bg:"#f7c325"}}
+function head(x0,hy,r,C,o,up){
+ const ey=up?-r*.18:-r*.02;
+ let s=`<circle cx="${x0-r*.12}" cy="${hy-r*.06}" r="${r*1.08}" fill="${C.hr}"/><circle cx="${x0-r*.55}" cy="${hy-r*1.05}" r="${r*.55}" fill="${C.hr}"/><circle cx="${x0-r*.3}" cy="${hy-r*.72}" r="${r*.16}" fill="${C.bg}"/>`;
+ s+=`<circle cx="${x0+r*.14}" cy="${hy+r*.06}" r="${r*.86}" fill="${C.sk}"/><path d="M${x0-r*.5} ${hy-r*.5} Q${x0+r*.2} ${hy-r*1.15} ${x0+r*.95} ${hy-r*.35} Q${x0+r*.3} ${hy-r*.7} ${x0-r*.2} ${hy-r*.25}Z" fill="${C.hr}"/>`;
+ s+=`<ellipse cx="${x0+r*.52}" cy="${hy+ey}" rx="${r*.09}" ry="${r*.14}" fill="#2b2118"/><circle cx="${x0+r*.42}" cy="${hy+r*.32}" r="${r*.15}" fill="#e4572e" opacity="${o.cursed?0:.55}"/>`;
+ s+=o.mood==="scared"||o.cursed?`<ellipse cx="${x0+r*.72}" cy="${hy+r*.42}" rx="${r*.13}" ry="${r*.18}" fill="#2b2118"/>`:`<path d="M${x0+r*.58} ${hy+r*.38} q${r*.16} ${r*.12} ${r*.3} -${r*.04}" stroke="#2b2118" stroke-width="${Math.max(2,r*.08)}" fill="none" stroke-linecap="round"/>`;
+ if(o.cursed){const g="?#ЯƎ%&";for(let i=0;i<6;i++){const a=o.time*2+i*Math.PI/3;s+=`<text x="${x0+Math.cos(a)*r*1.9}" y="${hy-r*.4+Math.sin(a)*r*.7}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="${r*.7}" fill="#9b5de5">${g[i]}</text>`}}
+ return s;
+}
+function bookSVG(bw,bh){return `<rect x="${-bw/2+4}" y="${-bh/2+4}" width="${bw}" height="${bh}" rx="3" fill="#fffdf9" stroke="#2b2118" stroke-width="2.5"/><path d="M${-bw/2+8} ${bh/2+1}h${bw-6}M${-bw/2+8} ${bh/2-3}h${bw-6}" stroke="#c9b49c" stroke-width="1.5"/><rect x="${-bw/2}" y="${-bh/2}" width="${bw}" height="${bh}" rx="3" fill="#2f5d7c" stroke="#2b2118" stroke-width="3"/><rect x="${-bw/2}" y="${-bh/2}" width="${bw*.14}" height="${bh}" fill="#244a63" stroke="#2b2118" stroke-width="2"/><rect x="${-bw/2+bw*.26}" y="${-bh*.22}" width="${bw*.62}" height="${bh*.3}" rx="2" fill="#f7c325" stroke="#2b2118" stroke-width="2"/><text x="${bw*.07}" y="${bh*.04}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="${bh*.24}" fill="#2b2118">ABC</text>`}
+function walkSVG(age,ph,o){
+ const{H,r,L,T,w}=dims(age),C=pal(o.cursed),sw=Math.sin(ph)*lerp(18,28,cl((age-2)/12))*Math.PI/180,hipY=-L,shY=-L-T;
+ const leg=(a,c)=>{const fx=Math.sin(a)*L,fy=hipY+Math.cos(a)*L;return `<path d="M0 ${hipY}L${fx} ${fy}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><ellipse cx="${fx+w*.45}" cy="${fy-w*.1}" rx="${w*.95}" ry="${w*.55}" fill="${C.sh}"/>`};
+ const arm=(a,c)=>{const al=T*.95;return `<path d="M0 ${shY+w*.6}L${Math.sin(a)*al} ${shY+w*.6+Math.cos(a)*al}" stroke="${c}" stroke-width="${w*.85}" stroke-linecap="round"/>`};
+ let s=`<ellipse cx="0" cy="2" rx="${H*.2}" ry="5" fill="rgba(43,33,24,.25)"/>`+leg(-sw,C.lg2)+arm(sw,C.sk2);
+ s+=`<rect x="${-r*1.15}" y="${shY+T*.05}" width="${r*.9}" height="${T*.75}" rx="${r*.25}" fill="${C.bg}" stroke="#2b2118" stroke-width="2.5"/>`;
+ s+=`<path d="M${-r*.55} ${shY} L${r*.55} ${shY} L${r*.8} ${hipY+w*.8} L${-r*.8} ${hipY+w*.8}Z" fill="${C.dr}" stroke="#2b2118" stroke-width="2.5" stroke-linejoin="round"/>`+leg(sw,C.lg);
+ if(o.sword){const a=lerp(3.0,1.25,o.swing||0),al=T*.95,hx=Math.sin(a)*al,hy2=shY+w*.6+Math.cos(a)*al,bw=H*.36,bh=H*.27,cx=hx+Math.sin(a)*bh*.4,cy=hy2+Math.cos(a)*bh*.4,rot=90-a*180/Math.PI;
+  s+=arm(a,C.sk)+`<g transform="translate(${cx} ${cy}) rotate(${rot})">${bookSVG(bw,bh)}</g>`}
+ else s+=arm(-sw,C.sk);
+ return s+head(0,shY-r*.92,r,C,o,false);
+}
+/* climbing: origin is where her feet meet the rock face; k = horizontal lean of the face per unit of height */
+function climbSVG(age,ph,o,k){
+ const{r,L,T,w}=dims(age),C=pal(o.cursed),wall=y=>-y*k;
+ const bx=-r*1.3,hipY=-L*.72,shX=bx+r*.32,shY=hipY-T,R=T*1.08;
+ const u1=.5+.5*Math.sin(ph),u2=.5+.5*Math.sin(ph+Math.PI);
+ const hand=u=>{const y=shY-R*(.35+.55*u);return[wall(y)-w*.35,y]},foot=u=>{const y=hipY+L*(.35+.6*u);return[wall(y)-w*.55,y]};
+ const arm=(h,c)=>{const ex=(shX+h[0])/2-R*.24,ey=(shY+h[1])/2+R*.1;return `<path d="M${shX} ${shY+w*.5}L${ex} ${ey}L${h[0]} ${h[1]}" stroke="${c}" stroke-width="${w*.85}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${h[0]}" cy="${h[1]}" r="${w*.62}" fill="${c}"/>`};
+ const leg=(f,c)=>{const kx=Math.min((bx+f[0])/2+L*.34,wall((hipY+f[1])/2)-w*.4),ky=(hipY+f[1])/2-L*.14;return `<path d="M${bx} ${hipY}L${kx} ${ky}L${f[0]} ${f[1]}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="${f[0]+w*.25}" cy="${f[1]}" rx="${w*.85}" ry="${w*.5}" fill="${C.sh}"/>`};
+ const hA=hand(u1),hB=hand(u2),fA=foot(u2),fB=foot(u1);
+ let s=arm(hA,C.sk2)+leg(fA,C.lg2);
+ s+=`<rect x="${bx-r*1.05}" y="${shY+T*.08}" width="${r*.9}" height="${T*.72}" rx="${r*.25}" fill="${C.bg}" stroke="#2b2118" stroke-width="2.5" transform="rotate(8 ${bx} ${hipY})"/>`;
+ s+=`<path d="M${shX-r*.5} ${shY} L${shX+r*.5} ${shY} L${bx+r*.7} ${hipY+w*.6} L${bx-r*.75} ${hipY+w*.6}Z" fill="${C.dr}" stroke="#2b2118" stroke-width="2.5" stroke-linejoin="round"/>`;
+ s+=leg(fB,C.lg)+head(shX+r*.05,shY-r*.95,r,C,o,true)+arm(hB,C.sk);
+ return s;
+}
+function monsterSVG(ph,o){
+ const b=Math.sin(ph)*4,f=Math.sin(ph*1.6)*5;
+ let s=`<ellipse cx="5" cy="2" rx="70" ry="9" fill="rgba(43,33,24,.3)"/><ellipse cx="-30" cy="${-4+f}" rx="22" ry="11" fill="#3d1a5c"/><ellipse cx="28" cy="${-4-f}" rx="22" ry="11" fill="#3d1a5c"/>`;
+ s+=`<g transform="translate(0 ${b})"><path d="M-30 -150 q-20 -30 -6 -50 q6 24 22 42Z M18 -158 q6 -36 28 -44 q-10 24 -8 46Z" fill="#efe3d0" stroke="#2b2118" stroke-width="3"/>`;
+ s+=`<path d="M-64 -8 C-84 -72 -68 -152 -8 -160 C52 -167 84 -112 76 -48 C72 -14 52 -4 30 -4 Z" fill="#5b2a86" stroke="#2b2118" stroke-width="3.5"/><ellipse cx="8" cy="-56" rx="40" ry="34" fill="#7d47b0"/>`;
+ s+=`<circle cx="22" cy="-114" r="18" fill="#fff" stroke="#2b2118" stroke-width="3"/><circle cx="29" cy="-111" r="7.5" fill="#2b2118"/><circle cx="52" cy="-104" r="10" fill="#fff" stroke="#2b2118" stroke-width="3"/><circle cx="55" cy="-103" r="4" fill="#2b2118"/>`;
+ s+=`<path d="M2 -136 l34 10 M42 -118 l22 6" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/><path d="M4 -82 Q36 -58 70 -86 Q38 -74 4 -82Z" fill="#2b2118"/><path d="M14 -80 l5 9 l5 -8 M32 -74 l5 9 l5 -10 M50 -78 l5 8 l4 -10" fill="#fff" stroke="#fff" stroke-width="2"/>`;
+ if(o.claw)s+=`<path d="M60 -40 q22 -10 30 -34 M58 -100 q20 -6 28 -30" stroke="#5b2a86" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M86 -76 l8 -6 M84 -132 l8 -6" stroke="#efe3d0" stroke-width="4" stroke-linecap="round"/>`;
+ else s+=`<g transform="rotate(${o.cast?-15:0} 50 -62)"><path d="M50 -62 L88 -92" stroke="#5b2a86" stroke-width="13" stroke-linecap="round"/><path d="M88 -92 L118 -142" stroke="#6b4a33" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="-146" r="${o.cast?26:20}" fill="#c77dff" opacity=".35"/><circle cx="120" cy="-146" r="11" fill="#c77dff" stroke="#2b2118" stroke-width="2"/></g>`;
+ const g="ЯƎ?";for(let i=0;i<3;i++)s+=`<text x="${-70+i*40}" y="${-182+Math.sin(ph+i*2)*6}" font-family="Grandstander,sans-serif" font-weight="800" font-size="22" fill="#9b5de5">${g[i]}</text>`;
+ s+=`<rect x="-52" y="-232" width="104" height="28" rx="14" fill="#2b2118"/><text x="0" y="-212" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="16" fill="#fff">Illiteracy</text></g>`;
+ return s;
+}
+
+/* ---------- state + render ---------- */
+const S={g:START,gap:520,mx:-1100,step:0,mode:"title",cursed:false,mood:"ok",sword:false,swing:0,face:1,cast:false,beam:0,mGone:false,phase:0,mph:0,moving:false,maxG:0,res:[]};
+let viewW=1000,cam=[0,0],camOv=null,time=0,fx=[];
+function monsterPos(){if(S.mx!=null)return[S.mx,0,null];const s=S.g-S.gap,[x,y]=pt(s),g=s<0?SEG[0]:segAt(s);return[x,y,g]}
+function layout(){const r=svg.getBoundingClientRect();viewW=Math.max(200,VH*r.width/Math.max(1,r.height));svg.setAttribute("viewBox",`0 0 ${viewW} ${VH}`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");$("skyR").setAttribute("width",viewW)}
+function anchor(){const wide=viewW>820;return[viewW*(wide?.42:.6),VH*(wide?.56:.32)]}
+const ageH=a=>dims(a).H;
+function render(dt){
+ time+=dt;S.maxG=Math.max(S.maxG,S.g);
+ const[gx,gy]=pt(S.g),age=ageAt(S.maxG),gs=segAt(S.g),climbing=gs.steep&&!S.sword;
+ const tgt=camOv||[gx,gy-70];const k=Math.min(1,dt*4.5);cam=[lerp(cam[0],tgt[0],k),lerp(cam[1],tgt[1],k)];
+ const[ax,ay]=anchor();
+ $("world").setAttribute("transform",`translate(${ax-cam[0]} ${ay-cam[1]})`);
+ $("far").setAttribute("transform",`translate(${ax-cam[0]*.25} ${ay-cam[1]*.22-120})`);
+ $("cl").setAttribute("transform",`translate(${ax-cam[0]*.6+((time*12)%300)} ${ay-cam[1]*.6})`);
+ const alt=cl(-cam[1]/1500);$("s1").setAttribute("stop-color",alt<.5?mix("#7cc3f0","#4f8fd8",alt*2):mix("#4f8fd8","#26386f",alt*2-1));$("s2").setAttribute("stop-color",alt<.5?mix("#e3f4ff","#cfe6f7",alt*2):mix("#cfe6f7","#f2b48a",alt*2-1));
+ $("stars").setAttribute("opacity",cl((alt-.55)*2.2));
+ if(S.moving){S.phase+=dt*(climbing?7:10);if(climbing){const n=Math.floor(S.phase/Math.PI);if(n!==S.lastN){S.lastN=n;SFX.grab()}}}
+ S.mph+=dt*(S.mMoving?9:3);
+ const o={cursed:S.cursed,mood:S.mood,sword:S.sword,swing:S.swing,time};
+ if(climbing){const kk=(gs.x2-gs.x1)/(gs.y1-gs.y2);$("maria").setAttribute("transform",`translate(${gx} ${gy}) rotate(${S.tumble||0})`);$("maria").innerHTML=climbSVG(age,S.moving?S.phase:S.phase*0+.4,o,kk)}
+ else{$("maria").setAttribute("transform",`translate(${gx} ${gy}) scale(${S.face} 1) rotate(${S.tumble||0})`);$("maria").innerHTML=walkSVG(age,S.moving?S.phase:0,o)}
+ const[mx,my,ms]=monsterPos(),mClimb=ms&&ms.steep;
+ $("monster").setAttribute("transform",`translate(${mx-(mClimb?62:0)} ${my}) rotate(${mClimb?6:0}) scale(${1+(S.squash||0)*.35} ${1-(S.squash||0)*.6})`);
+ $("monster").innerHTML=S.mGone?"":monsterSVG(S.mph,{cast:S.cast,claw:mClimb&&!S.cast});
+ if(S.beam>0&&!S.mGone){const ox=mx-(mClimb?62:0)+120,oy=my-146,tx=S.beamTo?S.beamTo[0]:gx-(climbing?dims(age).r*1.1:0),ty=S.beamTo?S.beamTo[1]:gy-ageH(age)*.75;let d=`M${ox} ${oy}`;const n=9;for(let i=1;i<=n;i++){const u=i/n*S.beam,x=lerp(ox,tx,u),y=lerp(oy,ty,u),j=i<n?(Math.random()-.5)*26:0;d+=` L${x+j} ${y+j}`}$("beam").innerHTML=`<path d="${d}" stroke="#c77dff" stroke-width="16" opacity=".35" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-width="3.5" fill="none" stroke-linejoin="round"/>`}else $("beam").innerHTML="";
+ $("glow").setAttribute("opacity",S.sword?0:.35+Math.sin(time*3)*.2);
+ $("sword").innerHTML=S.sword?"":`<g transform="translate(${SUMX} ${SUMY-82-(S.pull||0)*40}) rotate(${-6+Math.sin(time*2)*3})">${bookSVG(70,54)}</g>`;
+ fx=fx.filter(p=>(p.life-=dt)>0);fx.forEach(p=>{p.vy+=300*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt});
+ $("fx").innerHTML=fx.map(p=>`<text x="${p.x}" y="${p.y}" transform="rotate(${p.r} ${p.x} ${p.y})" opacity="${cl(p.life)}" font-family="Grandstander,sans-serif" font-weight="800" font-size="${p.size}" fill="${p.c}" text-anchor="middle">${p.ch}</text>`).join("");
+ hud();
+}
+function hud(){
+ let b,sub;
+ if(S.mode==="title"){b="Ready?";sub="Help Maria escape Illiteracy"}
+ else if(S.mode==="intro"){b="Run, Maria!";sub="Illiteracy is coming"}
+ else if(S.mode==="end"){b="The summit";sub="Maria reaches the top"}
+ else{const i=Math.min(S.step,D.length-1);b=i===0?"Question 1":"Question 2";sub=i===0?"Teacher staffing model":`Specialist ${i} of 4 (we can hire 2)`}
+ const h=`<b>${b}</b>${sub}`;if(h!==hud.h){hud.h=h;$("status").innerHTML=h}
+ const st=D.map((d,i)=>{const r=S.res[i];const cls=r?(r==="Not hired"?"no":"yes"):(i===S.step&&S.mode==="play"?"on":"");return `<li class="${cls}"><b class="lg">${d.name}</b><b class="sh">${d.short}</b><span>${r||(i===S.step&&S.mode==="play"?"Deciding now":"To decide")}</span></li>`}).join("");
+ if(st!==hud.s){hud.s=st;$("steps").innerHTML=st}
+}
+let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;render(dt);requestAnimationFrame(loop)}
+
+/* ---------- animation helpers ---------- */
+let token=0;
+function anim(ms,fn,ez){const my=token;return new Promise(res=>{const t0=performance.now();const st=now=>{if(my!==token)return;const t=reduce||S.skip?1:Math.min(1,(now-t0)/ms);fn((ez||ease)(t));if(t>=1)res();else requestAnimationFrame(st)};requestAnimationFrame(st)})}
+const wait=ms=>anim(ms,()=>{});
+function caption(t){const c=$("cap");if(t){c.textContent=t;c.hidden=false}else c.hidden=true}
+async function climbTo(s){const s0=S.g,d=Math.abs(s-s0);S.moving=true;S.mMoving=true;await anim(Math.max(300,d/250*1000),t=>{S.g=lerp(s0,s,t)},lin);S.moving=false;S.mMoving=false}
+function burst(x,y,n,chars,cols){for(let i=0;i<n;i++)fx.push({x,y,vx:(Math.random()-.5)*520,vy:-200-Math.random()*380,r:0,vr:(Math.random()-.5)*400,life:1.6+Math.random()*.6,ch:chars[i%chars.length],c:cols[i%cols.length],size:22+Math.random()*16})}
+
+/* ---------- flow ---------- */
+function open(html,mid,focusSel){const v=$("veil");v.classList.toggle("mid",!!mid);$("card").innerHTML=html;v.hidden=false;const f=$("card").querySelector(focusSel||"button");f&&f.focus({preventScroll:true});$("card").scrollTop=0}
+function close(){$("veil").hidden=true}
+function title(){
+ S.mode="title";
+ open(`<header class="ask"><p>SASE NYC staffing committee</p><h2 id="cardTitle">Maria vs. Illiteracy</h2></header><div class="body"><p>A monster called Illiteracy turns anyone it catches illiterate. Help Maria climb away from it by making our committee’s staffing calls.</p><p class="c">SASE NYC: a new K–8 charter school in Washington Heights. 810 students, 30% multilingual learners, 20% with IEPs.</p><div class="acts"><button class="btn" id="start" type="button">Start with sound</button></div></div>`,true,"#start");
+ $("start").onclick=()=>{initAudio();close();intro()};
+}
+async function intro(){
+ const my=++token;S.mode="intro";S.skip=false;$("skip").hidden=false;
+ Object.assign(S,{slipSeen:false,maxG:0,g:START,gap:520,mx:-1100,cursed:false,mood:"ok",face:1,mGone:false,sword:false,beam:0,beamTo:null,res:[],step:0});$("readTxt").textContent="READ";$("readBoard").setAttribute("transform","");
+ camOv=[-260,-90];cam=[-260,-90];
+ caption("Meet Illiteracy.");SFX.roar();S.mMoving=true;
+ await anim(1000,t=>{S.mx=lerp(-1100,-560,t)});S.mMoving=false;if(my!==token)return;
+ caption("One spell, and every letter you knew is gone.");S.cast=true;S.beamTo=[-260,-121];SFX.zap();
+ await anim(600,t=>{S.beam=t});if(my!==token)return;
+ $("readTxt").textContent="Я?Ǝ#";$("readBoard").setAttribute("transform","rotate(-8 -260 -121)");burst(-260,-121,8,"ЯƎ?#%&",["#9b5de5","#5b2a86"]);
+ await wait(350);S.beam=0;S.cast=false;S.beamTo=null;if(my!==token)return;
+ caption("Run, Maria! Climb the mountain!");S.mood="scared";SFX.scream();
+ await wait(700);if(my!==token)return;
+ S.mx=null;S.gap=S.g-sAtX(-560);camOv=null;musicOn();S.mMoving=true;
+ const s0=S.g,g0=S.gap;S.moving=true;await anim(2000,t=>{S.g=lerp(s0,CP[0],t);S.gap=lerp(g0,420,t)},lin);S.moving=false;S.mMoving=false;if(my!==token)return;
+ S.mood="ok";caption("");$("skip").hidden=true;S.skip=false;S.mode="play";ask(0);
+}
+function ask(i){
+ const d=D[i];S.step=i;S.cp={g:S.g,gap:S.gap};S.mode="play";
+ open(`<header class="ask"><p>${d.label}</p><h2 id="cardTitle">${d.q}</h2></header><div class="body"><p>${d.setup}</p><div class="opts">${d.opts.map((o,k)=>`<button class="opt" data-k="${k}" type="button"><b>${o.b}</b><span>${o.s}</span></button>`).join("")}</div></div>`);
+ $("card").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{initAudio();SFX.click();choose(i,d.opts[+b.dataset.k])});
+}
+async function choose(i,o){
+ const d=D[i],my=++token;close();
+ if(!o.ok)return caught(i,o,my);
+ const g0=S.g,gap0=S.gap;
+ if(d.hire===false){
+  const first=!S.slipSeen;S.slipSeen=true;
+  S.mood="scared";caption(first?"Skipping a hire has a trade-off. Maria falls behind...":"Maria falls behind...");SFX.slip();await anim(800,t=>{S.g=g0-150*t;S.gap=gap0-130*t;S.tumble=Math.sin(t*Math.PI)*-16},easeIn);if(my!==token)return;
+  S.tumble=0;await wait(first?1300:450);if(my!==token)return;
+  S.mood="ok";caption(first?"...but our plan makes up for it, so she keeps climbing!":"...but she keeps climbing!");SFX.recover();S.moving=true;await anim(900,t=>{S.g=g0-150+55*t});S.moving=false;if(my!==token)return;
+  await wait(first?1400:500);
+ }else{
+  SFX.climb();S.moving=true;await anim(800,t=>{S.g=g0+80*t;S.gap=Math.min(480,gap0+80*t)});S.moving=false;
+ }
+ if(my!==token)return;S.res[i]=d.hire===null?"Option A":d.hire?"Hired":"Not hired";duck(true);
+ open(`<header class="ok"><p>Right call: ${o.b}</p><h2 id="cardTitle">${d.h}</h2></header><div class="body"><ul>${d.why.map(w=>`<li>${w}</li>`).join("")}</ul>${d.cost?`<p class="note">${d.cost}</p>`:""}<div class="acts"><button class="btn go" id="goOn" type="button">${i<D.length-1?"Keep climbing":"Climb to the summit"}</button></div></div>`,false,"#goOn");
+ $("goOn").onclick=async()=>{const my2=++token;close();caption("");duck(false);S.step=i+1;if(i<D.length-1){S.mode="play";await climbTo(CP[i+1]);if(my2===token)ask(i+1)}else ending(my2)};
+}
+async function caught(i,o,my){
+ const d=D[i],gap0=S.gap;S.mood="scared";SFX.roar();S.mMoving=true;
+ await anim(850,t=>{S.gap=lerp(gap0,140,t)},easeIn);S.mMoving=false;if(my!==token)return;
+ SFX.scream();S.cast=true;await wait(250);SFX.zap();await anim(500,t=>{S.beam=t});if(my!==token)return;
+ S.cursed=true;const[gx,gy]=pt(S.g);burst(gx-20,gy-ageH(ageAt(S.maxG))*.8,10,"ЯƎ?#%&abc",["#9b5de5","#5b2a86","#e4572e"]);
+ await wait(700);S.beam=0;S.cast=false;if(my!==token)return;
+ musicOff();
+ open(`<header class="bad"><p>Game over: ${o.b}</p><h2 id="cardTitle">Illiteracy caught Maria</h2></header><div class="body"><p>${d.lose}</p><div class="acts"><button class="btn" id="retry" type="button">Try this question again</button><button class="btn quiet" id="over" type="button">Start over</button></div></div>`,false,"#retry");
+ $("retry").onclick=()=>{initAudio();++token;Object.assign(S,S.cp,{cursed:false,mood:"ok",beam:0,cast:false,tumble:0});duck(false);musicOn();ask(i)};
+ $("over").onclick=()=>{reset();title()};
+}
+async function ending(my){
+ S.mode="end";$("skip").hidden=false;S.skip=false;
+ await climbTo(SUM);if(my!==token)return;
+ caption("A book at the summit!");SFX.fanfare();await anim(700,t=>{S.pull=t});S.sword=true;S.pull=0;await wait(300);if(my!==token)return;
+ musicOff();caption("Illiteracy climbs up after her...");SFX.roar();S.mMoving=true;const g0=S.gap;await anim(900,t=>{S.gap=lerp(g0,200,t)});S.mMoving=false;if(my!==token)return;
+ S.face=-1;await wait(250);
+ SFX.swoosh();await anim(240,t=>{S.swing=t},easeIn);SFX.bonk();await anim(220,t=>{S.squash=t});await wait(150);const[mx,my2]=monsterPos();SFX.poof();S.mGone=true;S.squash=0;
+ burst(mx-30,my2-90,26,"READBOOKSabc",["#f7c325","#e4572e","#12704a","#2f5d7c","#fffdf9"]);caption("Illiteracy is defeated!");SFX.win();
+ await wait(1600);if(my!==token)return;
+ S.swing=0;S.face=1;caption("");$("skip").hidden=true;S.skip=false;finish();
+}
+function finish(){
+ open(`<header class="ok"><p>The summit</p><h2 id="cardTitle">Maria made it! Our staffing plan</h2></header><div class="body">
+ <p><b>Hired:</b> expert teachers (1 per 30), a data specialist and a reading interventionist. <b>Not hired:</b> a reading coach and a librarian.</p>
+ <table class="al"><thead><tr><th>Key finding</th><th>Who covers it</th></tr></thead><tbody>
+ <tr><td>1. Letter–sound links, taught explicitly</td><td>Expert teachers; the interventionist for kids who need more</td></tr>
+ <tr><td>2. Reading develops over time, child by child</td><td>Data specialist tracks each child; interventionist groups kids by level</td></tr>
+ <tr><td>3. Background knowledge</td><td>Expert teachers build it into lessons</td></tr></tbody></table>
+ <h4>Our assumptions</h4><ul><li>Expert teachers are available and can run a class of 30.</li><li>The curriculum is aligned to the science of reading.</li><li>Teachers build background knowledge into their lessons.</li><li>Every option fits the same budget.</li></ul>
+ <div class="acts"><button class="btn" id="again" type="button">Play again</button><button class="btn quiet" id="refs2" type="button">Sources</button></div></div>`,true,"#again");
+ $("again").onclick=()=>{reset();title()};$("refs2").onclick=sources;
+}
+function sources(){
+ $("refsCard").innerHTML=`<header><h2 id="refsTitle">Sources</h2></header><div class="body"><ul class="refs">${REFS.map(r=>`<li>${r}</li>`).join("")}</ul><div class="acts"><button class="btn" id="closeRefs" type="button">Back</button></div></div>`;
+ $("refsVeil").hidden=false;$("closeRefs").onclick=()=>{$("refsVeil").hidden=true};$("closeRefs").focus({preventScroll:true});
+}
+function reset(){++token;musicOff();duck(false);Object.assign(S,{slipSeen:false,squash:0,maxG:0,g:START,gap:520,mx:-1100,step:0,cursed:false,mood:"ok",sword:false,swing:0,face:1,cast:false,beam:0,mGone:false,moving:false,mMoving:false,tumble:0,pull:0,skip:false,beamTo:null,res:[]});fx=[];camOv=null;caption("");$("skip").hidden=true;$("readTxt").textContent="READ";$("readBoard").setAttribute("transform","")}
+
+$("skip").onclick=()=>{S.skip=true};
+$("restartBtn").onclick=()=>{reset();title()};
+$("srcBtn").onclick=sources;
+$("sndBtn").onclick=()=>{initAudio();muted=!muted;if(MG)MG.gain.value=muted?0:.6;$("sndBtn").textContent=muted?"Sound off":"Sound on";$("sndBtn").setAttribute("aria-pressed",String(!muted))};
+const ro=new ResizeObserver(layout);ro.observe($("scene"));
+window.claude?.hot?.snapshot?.(()=>({step:S.mode==="play"&&!S.cursed?S.step:0,res:S.res}));
+const boot=data=>{layout();if(data&&data.step>0&&data.step<D.length){S.res=data.res||[];S.g=CP[data.step];S.maxG=S.g;S.gap=400;S.mx=null;const[x,y]=pt(S.g);cam=[x,y-70];ask(data.step)}else{const[x,y]=pt(S.g);cam=[x,y-70];title()}requestAnimationFrame(t=>{last=t;loop(t)})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
